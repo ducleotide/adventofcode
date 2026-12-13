@@ -41,8 +41,8 @@ def part_one(input_data: Any):
                 print(f"Correct: {tot_dist} == {answer}")
 
 
-def calculate_total_distance(line) -> int:
-    cur_pos = 0
+def calculate_total_distance(line:str, start_pos:int=0) -> int:
+    cur_pos = start_pos
     tot_dist = 0
     for x in line:
         move_to = Color[x].value
@@ -54,16 +54,10 @@ def calculate_total_distance(line) -> int:
     return tot_dist
 
 
-def find_first_r_in_line(line: str) -> str:
-    """Find the first 'r' in the line and return the substring from that position."""
-    pos = line.find('r')
-    return line[pos:] if pos != -1 else line
-
-
 def part_two(input_data: Any):
-    answer = None
-    result = None
     for line in input_data.splitlines():
+        answer = None
+        result = None
         print(f"whole line: {line}")
         spl = line.split()
         line = spl[0]
@@ -73,13 +67,19 @@ def part_two(input_data: Any):
             if len(spl) > 2:
                 result = spl[2]
                 print(f"result: {result}")
-        sorted_line = ''.join(sorted(line, key=lambda c: Color[c].value))
+        sorted_line = ''.join(sorted(line, key=lambda c: 6-Color[c].value if c != 'r' else 0))
         tot_dist = calculate_total_distance(sorted_line)
         print(f"tot_dist: {tot_dist}")
         if answer:
-            print(f"{tot_dist} == {answer}")
+            if tot_dist == int(answer):
+                print(f"CORRECT: {tot_dist} == {answer}")
+            else:
+                print(f"WRONG: {tot_dist} != {answer}")
             if result:
-                print(f"result: {result}")
+                if result == sorted_line:
+                    print(f"result: {result} == {sorted_line}")
+                else:
+                    print(f"result WRONG: {result} != {sorted_line}")
         print("----")
 
 
