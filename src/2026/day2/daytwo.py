@@ -11,6 +11,7 @@ class Color(Enum):
     v = 5
 
 
+dist_color = 'roygbv'
 dist_map_part1 = [
     #r  o  y  g  b  v
     [6, 1, 2, 3, 4, 5], #r
@@ -31,20 +32,55 @@ def part_one(input_data: Any):
             answer = spl[1]
         print(line)
         tot_dist = 0
-        cur_pos = 0
-        for x in line:
-            move_to = Color[x].value
-            move_dist = dist_map_part1[cur_pos][move_to]
-
-            tot_dist += move_dist
-            print(f"{x}: cur_pos: {cur_pos}, move_to: {move_to}, move_dist: {move_dist}, tot_dist: {tot_dist}")
-            cur_pos = move_to
+        tot_dist = calculate_total_distance(line)
         print(tot_dist)
         if answer:
             if tot_dist != int(answer):
                 print(f"Error: {tot_dist} != {answer}")
             else:
                 print(f"Correct: {tot_dist} == {answer}")
+
+
+def calculate_total_distance(line) -> int:
+    cur_pos = 0
+    tot_dist = 0
+    for x in line:
+        move_to = Color[x].value
+        move_dist = dist_map_part1[cur_pos][move_to]
+
+        tot_dist += move_dist
+        print(f"{x}: cur_pos: {cur_pos}, move_to: {move_to}, move_dist: {move_dist}, tot_dist: {tot_dist}")
+        cur_pos = move_to
+    return tot_dist
+
+
+def find_first_r_in_line(line: str) -> str:
+    """Find the first 'r' in the line and return the substring from that position."""
+    pos = line.find('r')
+    return line[pos:] if pos != -1 else line
+
+
+def part_two(input_data: Any):
+    answer = None
+    result = None
+    for line in input_data.splitlines():
+        print(f"whole line: {line}")
+        spl = line.split()
+        line = spl[0]
+        if len(spl) > 1:
+            answer = spl[1]
+            print(f"answer: {answer}")
+            if len(spl) > 2:
+                result = spl[2]
+                print(f"result: {result}")
+        sorted_line = ''.join(sorted(line, key=lambda c: Color[c].value))
+        tot_dist = calculate_total_distance(sorted_line)
+        print(f"tot_dist: {tot_dist}")
+        if answer:
+            print(f"{tot_dist} == {answer}")
+            if result:
+                print(f"result: {result}")
+        print("----")
 
 
 def main():
@@ -54,11 +90,16 @@ def main():
 
     parser = argparse.ArgumentParser()
     parser.add_argument("input_file", help="Path to the input file")
+    parser.add_argument("-2", dest="part_two", default=False, action="store_true")
     args = parser.parse_args()
     with open(args.input_file, "r") as file:
         input_data = file.read()
-        print(input_data)
-        part_one(input_data)
+        print(f"input_data: [[\n{input_data}\n]]")
+        print("=====")
+        if args.part_two:
+            part_two(input_data)
+        else:
+            part_one(input_data)
 
 
 if __name__ == "__main__":
