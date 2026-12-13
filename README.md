@@ -6,4 +6,4 @@ Email: duc@ducleotide.com
 
 
 # Copyright
-Copyright 2024 Duc N Nguyen
+Copyright Duc N Nguyen
