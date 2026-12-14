@@ -30,12 +30,13 @@ def find_tree_squares(i, j, tree_map) -> int:
                     and tree_map[i][jj] == '#' \
                     and tree_map[ii][j] == '#' \
                     and tree_map[i][j] == '#':
-                print(f"square found! at ({i},{j})({ii}, {jj})")
+                # print(f"square found! at ({i},{j})({ii}, {jj})")
                 num_squares += 1
             jj -= 1
             # print("--")
     # print(f"num_squares: {num_squares} for tree_map[{i}, {j}]")
     return num_squares
+
 
 def part_one(input_file, breakpt=None):
     tree_maps = load_maps(input_file)
@@ -57,15 +58,63 @@ def part_one(input_file, breakpt=None):
                 t = tree_map[i][j]
                 if t == '#':
                     # print(f"Tree found! at ({i}, {j})")
-                    num_squares = find_tree_squares(i, j, tree_map)
+                    num_squares = find_tree_squares_rot(i, j, tree_map)
                     total_squares += num_squares
         print(f"Total squares: {total_squares}")
         print("====")
         idx += 1
 
 
+def find_tree_squares_rot(i, j, tree_map) -> int:
+    num_squares = 0
+
+    size = len(tree_map)
+    # print(f"i ({i},{j}) check: ii {i-1} and jj {j-1}")
+    if j - 1 > -1:
+        jj = j - 1
+        for ii in range(i - 1, -1, -1):
+            for jj in range(0, j - 1):
+                # print(f"ii: {ii}, jj: {jj}; {tree_map[ii][jj]}")
+                # print(f"i: {i}, jj: {jj}; {tree_map[i][jj]}")
+                # print(f"i: {ii}, j: {j}; {tree_map[ii][j]}")
+                # print(f"i: {i}, j: {j}; {tree_map[i][j]}")
+                upper_left = tree_map[ii][jj]
+                lower_left = tree_map[i][jj]
+                upper_right = tree_map[ii][j]
+                lower_right = tree_map[i][j]
+                if jj > -1 and upper_left == '#' \
+                        and lower_left == '#' \
+                        and upper_right == '#' \
+                        and lower_right == '#':
+                    # print(f"square found! at ({i},{j})({ii}, {jj})")
+                    num_squares += 1
+            # print("--")
+    # print(f"num_squares: {num_squares} for tree_map[{i}, {j}]")
+    return num_squares
+
+
+def rotate_one(i: int, ii: int, j: int, jj: int, size: int, tree_map) -> int:
+    if ii - 1 > 0 and j + 1 < size - 1:
+        if tree_map[ii - 1][jj + 1] == '#' \
+                and tree_map[i + 1][jj - 1] == '#' \
+                and tree_map[ii + 1][j - 1] == '#' \
+                and tree_map[i][j] == '#':
+            return 1
+    return 0
+
+
 def part_two(input_file:str):
-    pass
+    tree_maps = load_maps(input_file)
+    total_squares = 0
+    for tree_map in tree_maps:
+        size = len(tree_map)
+        for i in range(size - 1, -1, -1):
+            for j in range(size - 1, -1, -1):
+                t = tree_map[i][j]
+                if t == '#':
+                    num_squares = find_tree_squares_rot(i, j, tree_map)
+                    total_squares += num_squares
+    print(f"Total squares: {total_squares}")
 
 
 def main():
