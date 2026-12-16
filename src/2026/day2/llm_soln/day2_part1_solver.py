@@ -2,7 +2,6 @@
 This was generated using opencode.ai pointing to lemonade server running Mellum 2.1 Thinking
 """
 
-import sys
 import os
 
 def solve(program: str) -> int:

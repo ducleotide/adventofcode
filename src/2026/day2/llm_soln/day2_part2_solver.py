@@ -5,7 +5,6 @@ This was generated using opencode.ai pointing to lemonade server running Mellum 
 from collections import Counter
 
 def solve():
-    import sys
     # read input file
     try:
         import os
